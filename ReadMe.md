@@ -235,4 +235,6 @@ This project is configured for local development and is not production-ready as-
 
 ## Author
 
-**Srujana Kusuma**
+**Kusuma Srujana**
+
+
