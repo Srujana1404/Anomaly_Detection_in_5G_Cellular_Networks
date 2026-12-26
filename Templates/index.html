@@ -1,0 +1,285 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5G Network Anomaly Detection</title>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Orbitron Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <style>
+        
+    </style>
+</head>
+<body>
+    <!-- 3D Canvas for Network Animation -->
+    <canvas id="threeCanvas"></canvas>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo"><i class="fas fa-tower-broadcast mr-2"></i> 5G Anomaly Detection</a>
+            <div class="menu-toggle" id="mobileMenu">☰</div>
+            <div class="nav-menu" id="navMenu">
+                <div class="datetime">
+                    <span class="wave-loader"></span>
+                    <span id="datetime"></span>
+                </div>
+                <a href="/" class="nav-btn"><i class="fas fa-home mr-1"></i>Home</a>
+                <a href="userLoginForm" class="nav-btn"><i class="fas fa-user mr-1"></i>User</a>
+                <a href="adminLoginForm" class="nav-btn"><i class="fas fa-user-shield mr-1"></i>Admin</a>
+                <a href="userRegisterForm" class="nav-btn"><i class="fas fa-user-plus mr-1"></i>Register</a>
+                <a href="#about" class="nav-btn"><i class="fas fa-info-circle mr-1"></i>About Us</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="hero-content">
+            <h1>5G Network Anomaly Detection</h1>
+            <p>Securing the Future with Machine Learning</p>
+        </div>
+    </section>
+    <div class="floating-icons" id="floatingIcons"></div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <section id="about" class="section-card">
+            <h2>📡 5G Anomaly Detection</h2>
+            <p>
+                Harnessing the power of Machine Learning, our platform detects anomalies in 5G networks in real time. From unusual traffic patterns to potential threats, we ensure robust network security and optimal performance.
+            </p>
+        </section>
+
+        <section id="how-it-works" class="section-card">
+            <h2>⚙️ How It Works</h2>
+            <ul>
+                <li><strong>Real-Time Monitoring:</strong> Captures and analyzes 5G traffic data continuously.</li>
+                <li><strong>Advanced Analytics:</strong> Processes packet flows and latency using ML algorithms.</li>
+                <li><strong>Anomaly Detection:</strong> Utilizes Autoencoders, SVM, and Ensemble models to identify threats.</li>
+                <li><strong>Instant Alerts:</strong> Notifies administrators of anomalies for rapid response.</li>
+            </ul>
+        </section>
+
+        <section id="features" class="section-card">
+            <h2>🚀 Features</h2>
+            <ul>
+                <li>100% accuracy with Ensemble Voting Classifiers.</li>
+                <li>Interactive network visualization dashboard.</li>
+                <li>Secure admin controls for data management.</li>
+                <li>Explainable AI for clear, actionable insights.</li>
+            </ul>
+        </section>
+    </div>
+
+    <!-- JavaScript and Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileMenu = document.getElementById('mobileMenu');
+            const navMenu = document.getElementById('navMenu');
+            const navbar = document.getElementById('navbar');
+            const navLinks = document.querySelectorAll('.nav-btn');
+            const floatingIcons = document.getElementById('floatingIcons');
+
+            // Mobile Menu Toggle
+            mobileMenu.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+            });
+
+            // Active Link Highlight
+            navLinks.forEach(link => {
+                if (link.getAttribute('href') === window.location.hash || (window.location.hash === '' && link.getAttribute('href') === '#home')) {
+                    link.classList.add('active');
+                }
+            });
+
+            // Navbar Scroll Effect
+            window.addEventListener('scroll', () => {
+                navbar.classList.toggle('scrolled', window.scrollY > 10);
+            });
+
+            // Date and Time Update
+            function updateDateTime() {
+                const now = new Date();
+                const options = {
+                    weekday: 'long',
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit'
+                };
+                document.getElementById('datetime').textContent = now.toLocaleString('en-US', options);
+            }
+            updateDateTime();
+            setInterval(updateDateTime, 1000);
+
+            // Floating Icons for 5G Theme
+            const icons = [
+                'fa-tower-broadcast', 'fa-wifi', 'fa-signal', 'fa-network-wired',
+                'fa-shield-alt', 'fa-exclamation-circle', 'fa-wave-square', 'fa-cloud'
+            ];
+
+            function createFloatingIcons() {
+                for (let i = 0; i < 15; i++) {
+                    const icon = document.createElement('i');
+                    icon.className = `fas ${icons[Math.floor(Math.random() * icons.length)]} floating-icon`;
+                    icon.style.left = `${Math.random() * 100}%`;
+                    icon.style.animationDelay = `${Math.random() * 10}s`;
+                    icon.style.animationDuration = `${8 + Math.random() * 6}s`;
+                    icon.style.fontSize = `${1 + Math.random() * 0.8}rem`;
+                    floatingIcons.appendChild(icon);
+                }
+            }
+            createFloatingIcons();
+
+            // Three.js 3D Network Animation
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('threeCanvas'), alpha: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+
+            // Create Nodes
+            const nodes = [];
+            const nodeCount = 50;
+            const geometry = new THREE.SphereGeometry(0.08, 16, 16);
+            const anomalyMaterial = new THREE.MeshBasicMaterial({ color: 0xff0000 }); // Red for anomalies
+            const normalMaterial = new THREE.MeshBasicMaterial({ color: 0x22d3ee });
+
+            for (let i = 0; i < nodeCount; i++) {
+                const isAnomaly = Math.random() < 0.1; // 10% chance of anomaly
+                const material = isAnomaly ? anomalyMaterial : normalMaterial;
+                const node = new THREE.Mesh(geometry, material);
+                node.position.set(
+                    (Math.random() - 0.5) * 15,
+                    (Math.random() - 0.5) * 15,
+                    (Math.random() - 0.5) * 15
+                );
+                node.userData = { isAnomaly, velocity: new THREE.Vector3(0, 0, 0) };
+                scene.add(node);
+                nodes.push(node);
+            }
+
+            // Create Connections
+            const lines = [];
+            const lineMaterial = new THREE.LineBasicMaterial({ color: 0x6b21a8, opacity: 0.5, transparent: true });
+            for (let i = 0; i < nodeCount; i++) {
+                for (let j = i + 1; j < nodeCount; j++) {
+                    if (Math.random() > 0.85) {
+                        const geometry = new THREE.BufferGeometry().setFromPoints([
+                            nodes[i].position,
+                            nodes[j].position
+                        ]);
+                        const line = new THREE.Line(geometry, lineMaterial);
+                        scene.add(line);
+                        lines.push({ line, start: nodes[i], end: nodes[j] });
+                    }
+                }
+            }
+
+            // Particle System for Data Streams
+            const particleCount = 200;
+            const particles = new THREE.BufferGeometry();
+            const positions = new Float32Array(particleCount * 3);
+            const velocities = new Float32Array(particleCount * 3);
+            for (let i = 0; i < particleCount; i++) {
+                positions[i * 3] = (Math.random() - 0.5) * 20;
+                positions[i * 3 + 1] = (Math.random() - 0.5) * 20;
+                positions[i * 3 + 2] = (Math.random() - 0.5) * 20;
+                velocities[i * 3] = (Math.random() - 0.5) * 0.05;
+                velocities[i * 3 + 1] = (Math.random() - 0.5) * 0.05;
+                velocities[i * 3 + 2] = (Math.random() - 0.5) * 0.05;
+            }
+            particles.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            const particleMaterial = new THREE.PointsMaterial({
+                color: 0x10b981,
+                size: 0.1,
+                transparent: true,
+                opacity: 0.6
+            });
+            const particleSystem = new THREE.Points(particles, particleMaterial);
+            scene.add(particleSystem);
+
+            camera.position.z = 20;
+
+            // Mouse Interaction
+            const raycaster = new THREE.Raycaster();
+            const mouse = new THREE.Vector2();
+            let INTERSECTED = null;
+
+            window.addEventListener('mousemove', (event) => {
+                mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
+                mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
+            });
+
+            // Animation Loop
+            function animate() {
+                requestAnimationFrame(animate);
+
+                // Update Nodes
+                nodes.forEach((node, i) => {
+                    node.position.y += Math.sin(Date.now() * 0.001 + i) * 0.02;
+                    if (node.userData.isAnomaly) {
+                        node.scale.setScalar(1 + 0.5 * Math.sin(Date.now() * 0.005));
+                    }
+                });
+
+                // Update Lines
+                lines.forEach(({ line, start, end }) => {
+                    const positions = line.geometry.attributes.position.array;
+                    positions[0] = start.position.x;
+                    positions[1] = start.position.y;
+                    positions[2] = start.position.z;
+                    positions[3] = end.position.x;
+                    positions[4] = end.position.y;
+                    positions[5] = end.position.z;
+                    line.geometry.attributes.position.needsUpdate = true;
+                });
+
+                // Update Particles
+                const particlePositions = particles.attributes.position.array;
+                for (let i = 0; i < particleCount; i++) {
+                    particlePositions[i * 3] += velocities[i * 3];
+                    particlePositions[i * 3 + 1] += velocities[i * 3 + 1];
+                    particlePositions[i * 3 + 2] += velocities[i * 3 + 2];
+                    if (Math.abs(particlePositions[i * 3]) > 20) velocities[i * 3] *= -1;
+                    if (Math.abs(particlePositions[i * 3 + 1]) > 20) velocities[i * 3 + 1] *= -1;
+                    if (Math.abs(particlePositions[i * 3 + 2]) > 20) velocities[i * 3 + 2] *= -1;
+                }
+                particles.attributes.position.needsUpdate = true;
+
+                // Raycasting for Interaction
+                raycaster.setFromCamera(mouse, camera);
+                const intersects = raycaster.intersectObjects(nodes);
+                if (intersects.length > 0) {
+                    if (INTERSECTED != intersects[0].object) {
+                        if (INTERSECTED) INTERSECTED.scale.setScalar(1);
+                        INTERSECTED = intersects[0].object;
+                        INTERSECTED.scale.setScalar(1.5);
+                    }
+                } else {
+                    if (INTERSECTED) INTERSECTED.scale.setScalar(1);
+                    INTERSECTED = null;
+                }
+
+                renderer.render(scene, camera);
+            }
+            animate();
+
+            // Handle Window Resize
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anomaly Detection in 5G Cellular Networks</title>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Orbitron Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <!-- Network Wave Background -->
+    <div class="network-background"></div>
+    <div class="network-overlay" id="networkOverlay"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo"><i class="fas fa-wifi mr-2"></i>Anomaly Detection</a>
+            <div class="menu-toggle" id="mobileMenu">☰</div>
+            <div class="nav-menu" id="navMenu">
+                <div class="datetime">
+                    <span class="wave-loader"></span>
+                    <span id="datetime"></span>
+                </div>
+                <a href="{% url 'userHome' %}" class="nav-btn"><i class="fas fa-home mr-1"></i>Home</a>
+                <a href="{% url 'training' %}" class="nav-btn"><i class="fas fa-book mr-1"></i>Training</a>
+                <a href="{% url 'prediction' %}" class="nav-btn active"><i class="fas fa-chart-line mr-1"></i>Prediction</a>
+                <a href="{% url 'log' %}" class="nav-btn"><i class="fas fa-sign-out-alt mr-1"></i>Logout</a>
+                <a href="#about" class="nav-btn"><i class="fas fa-info-circle mr-1"></i>About Us</a>
+            </div>
+        </div>
+    </nav>
+<br><br><br><br><br><br><br><br><br><br>
+    <!-- Prediction Section -->
+ <section id="prediction" class="section-card">
+    <h2>Anomaly Prediction</h2>
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+    <form method="post" action="{% url 'prediction' %}" class="prediction-form">
+        {% csrf_token %}
+        <table style="width: 100%; border-collapse: separate; border-spacing: 10px;">
+            <tr>
+                <td style="vertical-align: top; width: 50%;">
+                    <div class="form-group">
+                        <label for="Timestamp">Timestamp:</label>
+                        <input type="datetime-local" id="Timestamp" name="Timestamp" required style="width: 100%;">
+                    </div>
+                    <div class="form-group">
+                        <label for="Network_ID">Network ID:</label>
+                        <input type="text" id="Network_ID" name="Network_ID" placeholder="e.g., NID_001" required style="width: 100%;">
+                    </div>
+                    <div class="form-group">
+                        <label for="Device_Type">Device Type:</label>
+                        <select id="Device_Type" name="Device_Type" style="width: 100%;">
+                            <option value="Smartphone">Smartphone</option>
+                            <option value="IoT">IoT</option>
+                            <option value="Tablet">Tablet</option>
+                            <option value="Unknown">Unknown</option>
+                        </select>
+                    </div>
+                </td>
+                <td style="vertical-align: top; width: 50%;">
+                    <div class="form-group">
+                        <label for="Data_Usage_MB">Data Usage (MB):</label>
+                        <input type="text" id="Data_Usage_MB" name="Data_Usage_MB" placeholder="e.g., 5.0" required style="width: 100%;">
+                    </div>
+                    <div class="form-group">
+                        <label for="Latency_ms">Latency (ms):</label>
+                        <input type="text" id="Latency_ms" name="Latency_ms" placeholder="e.g., 3.0" required style="width: 100%;">
+                    </div>
+                    <div class="form-group">
+                        <label for="Connection_Status">Connection Status:</label>
+                        <select id="Connection_Status" name="Connection_Status" style="width: 100%;">
+                            <option value="Connected">Connected</option>
+                            <option value="Congested">Congested</option>
+                            <option value="Dropped">Dropped</option>
+                        </select>
+                    </div>
+                </td>
+            </tr>
+        </table>
+        <button type="submit" class="btn-neon" style="margin-top: 20px;">Predict</button>
+    </form>
+    {% if prediction %}
+        <h3>Prediction Result</h3>
+        <p class="prediction">Prediction: {{ prediction }}</p>
+        <h3>Input Values</h3>
+        <table class="result-table">
+            <tr>
+                <th>Field</th>
+                <th>Value</th>
+            </tr>
+            {% for key, value in input_data.items %}
+                <tr>
+                    <td>{{ key }}</td>
+                    <td>{{ value }}</td>
+                </tr>
+            {% endfor %}
+        </table>
+    {% endif %}
+</section>   <!-- Floating Icons -->
+
+    <!-- Footer -->
+    <footer class="footer-gradient">
+        <p>© 2025 5G Anomaly Detection. All rights reserved.</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileMenu = document.getElementById('mobileMenu');
+            const navMenu = document.getElementById('navMenu');
+            const navbar = document.getElementById('navbar');
+            const navLinks = document.querySelectorAll('.nav-btn');
+            const networkOverlay = document.getElementById('networkOverlay');
+            const floatingIcons = document.getElementById('floatingIcons');
+
+            // Mobile Menu Toggle
+            mobileMenu.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+            });
+
+            // Active Link Highlight
+            navLinks.forEach(link => {
+                if (link.getAttribute('href') === window.location.pathname) {
+                    link.classList.add('active');
+                }
+            });
+
+            // Navbar Scroll Effect
+            window.addEventListener('scroll', () => {
+                navbar.classList.toggle('scrolled', window.scrollY > 10);
+            });
+
+            // Date and Time Update
+            function updateDateTime() {
+                const now = new Date();
+                const options = {
+                    weekday: 'long',
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit'
+                };
+                document.getElementById('datetime').textContent = now.toLocaleString('en-US', options);
+            }
+            updateDateTime();
+            setInterval(updateDateTime, 1000);
+
+            // Dynamic Network Signal Overlay Animation
+            function createSignalNodes() {
+                const nodeCount = 8;
+                for (let i = 0; i < nodeCount; i++) {
+                    const node = document.createElement('div');
+                    node.classList.add('signal-node');
+                    const angle = (i / nodeCount) * 2 * Math.PI;
+                    const radius = 120 + Math.random() * 60;
+                    node.style.left = `${175 + Math.cos(angle) * radius}px`;
+                    node.style.top = `${175 + Math.sin(angle) * radius}px`;
+                    node.style.animationDelay = `${i * 0.4}s`;
+                    networkOverlay.appendChild(node);
+                }
+            }
+            createSignalNodes();
+
+            // Simulate Network Signal Detection
+            setInterval(() => {
+                const randomNode = document.querySelector('.signal-node:nth-child(' + Math.floor(Math.random() * 8 + 1) + ')');
+                if (randomNode) {
+                    randomNode.style.background = '#00FFC6';
+                    setTimeout(() => {
+                        randomNode.style.background = '#FF00FF';
+                   149                    }, 1200);
+                }
+            }, 3500);
+
+            // Floating Icons Random Animation
+            const icons = [
+                'fa-wifi', 'fa-signal', 'fa-network-wired', 'fa-server',
+                'fa-shield-alt', 'fa-tachometer-alt', 'fa-cloud', 'fa-bolt'
+            ];
+
+            function createFloatingIcons() {
+                for (let i = 0; i < 10; i++) {
+                    const icon = document.createElement('i');
+                    icon.className = `fas ${icons[Math.floor(Math.random() * icons.length)]} floating-icon`;
+                    icon.style.left = `${Math.random() * 100}%`;
+                    icon.style.animationDelay = `${Math.random() * 8}s`;
+                    icon.style.animationDuration = `${6 + Math.random() * 4}s`;
+                    floatingIcons.appendChild(icon);
+                }
+            }
+            createFloatingIcons();
+        });
+    </script>
+</body>
+</html>

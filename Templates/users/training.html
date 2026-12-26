@@ -1,0 +1,143 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Anomaly Detection in 5G Cellular Networks Using Machine Learning</title>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Orbitron Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+    <!-- Organ Background -->
+    <div class="organ-background"></div>
+    <div class="organ-overlay" id="organOverlay"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo"><i class="fas fa-battery-full mr-2"></i> Anomaly Detection</a>
+            <div class="menu-toggle" id="mobileMenu">☰</div>
+            <div class="nav-menu" id="navMenu">
+                <div class="datetime">
+                    <span class="wave-loader"></span>
+                    <span id="datetime"></span>
+                </div>
+                <a href="userHome" class="nav-btn"><i class="fas fa-home mr-1"></i>Home</a>
+                <a href="training" class="nav-btn"><i class="fas fa-book mr-1"></i>Training</a>
+                <a href="prediction" class="nav-btn"><i class="fas fa-chart-line mr-1"></i>Prediction</a>
+                <a href="log" class="nav-btn"><i class="fas fa-sign-out-alt mr-1"></i>Logout</a>
+                <a href="#about" class="nav-btn"><i class="fas fa-info-circle mr-1"></i>About Us</a>
+            </div>
+        </div>
+    </nav>
+    <br>
+    <!-- Hero Section -->
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Training Page</title>
+    <style>
+      
+        
+        h2 {
+            color: #333;
+        }
+        .message {
+            color: green;
+            margin-bottom: 20px;
+        }
+        .error {
+            color: red;
+            margin-bottom: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+        th {
+            background-color: #007bff;
+            color: white;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<br><br><br><br><br><br>
+<body>
+    <div class="container">
+        <h2>Model Training</h2>
+        {% if message %}
+            <p class="message">{{ message }}</p>
+        {% endif %}
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+        <form method="post" action="{% url 'training' %}">
+            {% csrf_token %}
+            <button type="submit">Train Model</button>
+        </form>
+        {% if metrics %}
+            <h3>Training Metrics</h3>
+            <table>
+                <tr>
+                    <th>Metric</th>
+                    <th>Value</th>
+                </tr>
+                <tr>
+                    <td>Accuracy</td>
+                    <td>{{ metrics.accuracy }}</td>
+                </tr>
+                <tr>
+                    <td>Precision</td>
+                    <td>{{ metrics.precision }}</td>
+                </tr>
+                <tr>
+                    <td>Recall</td>
+                    <td>{{ metrics.recall }}</td>
+                </tr>
+                <tr>
+                    <td>F1-Score</td>
+                    <td>{{ metrics.f1_score }}</td>
+                </tr>
+                <tr>
+                    <td>Dataset Size</td>
+                    <td>{{ metrics.dataset_size }}</td>
+                </tr>
+                <tr>
+                    <td>Anomaly Ratio</td>
+                    <td>{{ metrics.anomaly_ratio }}</td>
+                </tr>
+                <tr>
+                    <td>Model Type</td>
+                    <td>{{ metrics.model_type }}</td>
+                </tr>
+            </table>
+        {% endif %}
+       
+    </div>
+</body>
+</html>
+</html>

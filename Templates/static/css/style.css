@@ -1,0 +1,209 @@
+* {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Orbitron', sans-serif;
+            color: #ffffff;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #1e3a8a, #6b21a8, #db2777, #10b981);
+            background-size: 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            transition: background 0.3s;
+            backdrop-filter: blur(10px);
+        }
+        .navbar.scrolled {
+            background: rgba(30, 58, 138, 0.85);
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+        }
+        .nav-logo {
+            color: #22d3ee;
+            font-size: 1.6rem;
+            text-decoration: none;
+            text-shadow: 0 0 10px #22d3ee;
+        }
+        .menu-toggle {
+            display: none;
+            font-size: 1.8rem;
+            color: #22d3ee;
+            cursor: pointer;
+        }
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+        .nav-btn {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: color 0.3s, text-shadow 0.3s;
+        }
+        .nav-btn:hover, .nav-btn.active {
+            color: #22d3ee;
+            text-shadow: 0 0 8px #22d3ee;
+        }
+        .datetime {
+            color: #10b981;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+        }
+        .wave-loader {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            background: #22d3ee;
+            border-radius: 50%;
+            animation: pulse 1.2s infinite ease-in-out;
+            margin-right: 10px;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.6); opacity: 0.4; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .hero-section {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-content {
+            z-index: 10;
+            text-shadow: 0 0 15px rgba(0, 0, 0, 0.9);
+        }
+        .hero-content h1 {
+            font-size: 3.5rem;
+            color: #22d3ee;
+            animation: glow 2s ease-in-out infinite;
+        }
+        .hero-content p {
+            font-size: 1.5rem;
+            color: #e879f9;
+        }
+        @keyframes glow {
+            0% { text-shadow: 0 0 10px #22d3ee, 0 0 20px #22d3ee; }
+            50% { text-shadow: 0 0 20px #22d3ee, 0 0 30px #22d3ee; }
+            100% { text-shadow: 0 0 10px #22d3ee, 0 0 20px #22d3ee; }
+        }
+        .main-content {
+            padding: 60px 20px;
+            max-width: 1300px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 5;
+        }
+        .section-card {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 20px;
+            padding: 35px;
+            margin-bottom: 40px;
+            box-shadow: 0 0 25px rgba(34, 211, 238, 0.6);
+            backdrop-filter: blur(12px);
+            transition: transform 0.3s;
+        }
+        .section-card:hover {
+            transform: translateY(-10px);
+        }
+        .section-card h2 {
+            color: #22d3ee;
+            margin-bottom: 25px;
+            font-size: 2.2rem;
+            text-shadow: 0 0 10px #22d3ee;
+        }
+        .section-card p, .section-card ul {
+            font-size: 1.2rem;
+            line-height: 1.7;
+            color: #d1d5db;
+        }
+        .section-card ul li {
+            margin-bottom: 15px;
+            position: relative;
+            padding-left: 25px;
+        }
+        .section-card ul li:before {
+            content: '➤';
+            color: #10b981;
+            position: absolute;
+            left: 0;
+            top: 2px;
+        }
+        .floating-icons {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 3;
+        }
+        .floating-icon {
+            position: absolute;
+            color: #22d3ee;
+            opacity: 0.5;
+            animation: float 10s infinite ease-in-out;
+            text-shadow: 0 0 10px #22d3ee;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-60px) rotate(10deg); }
+        }
+        #threeCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            opacity: 0.85;
+        }
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            .nav-menu {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: rgba(0, 0, 0, 0.9);
+                padding: 20px;
+            }
+            .nav-menu.active {
+                display: flex;
+            }
+            .nav-btn {
+                font-size: 1.3rem;
+                margin: 15px 0;
+            }
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            .hero-content p {
+                font-size: 1.2rem;
+            }
+        }
